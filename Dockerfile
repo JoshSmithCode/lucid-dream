@@ -7,6 +7,8 @@ RUN apt-get update && apt-get install -y \
     libssl-dev \
     libev-dev \
     pkg-config \
+    # libmariadb-dev \
+    libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # 2. Switch back to opam user to install OCaml libraries
@@ -14,7 +16,13 @@ USER opam
 WORKDIR /home/opam/blog
 
 # 3. Update opam and install the framework
-RUN opam update && opam install -y dream dune
+RUN opam update && opam install -y \
+    dream \
+    dune \
+    caqti \
+    caqti-lwt \
+    caqti-driver-postgresql \
+    petrol
 
 # 4. Set environment
 ENTRYPOINT [ "opam", "exec", "--" ]

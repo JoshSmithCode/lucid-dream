@@ -1,0 +1,5 @@
+(library
+ (name db_schema)
+ (libraries petrol caqti-lwt)
+ (modules db users)
+)

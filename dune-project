@@ -19,8 +19,13 @@
  (name blog)
  (synopsis "A short synopsis")
  (description "A longer description")
- (depends ocaml)
- (tags
-  ("add topics" "to describe" your project)))
+ (depends
+  ocaml
+  dune
+  dream
+  petrol
+  caqti
+  caqti-lwt
+  caqti-driver-mariadb))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

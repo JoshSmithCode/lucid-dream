@@ -1,4 +1,7 @@
 (executable
  (public_name blog)
  (name main)
- (libraries dream blog))
+ (libraries petrol dream db_schema caqti caqti-lwt.unix caqti-driver-postgresql blog)
+ (preprocess (pps lwt_ppx))
+)
+ 
